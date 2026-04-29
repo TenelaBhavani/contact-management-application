@@ -8,4 +8,4 @@ export const contactSchema = z.object({
   address: z.string().trim().min(1, "Address is required").max(255),
 });
 
-export type ContactFormValues = z.infer<typeof contactSchema>;
+export type ContactFormValues = z.output<typeof contactSchema>;
