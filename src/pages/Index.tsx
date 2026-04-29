@@ -70,13 +70,20 @@ const Index = () => {
   useEffect(() => { setPage(1); }, [query, sort]);
 
   const handleSubmit = async (values: ContactFormValues) => {
+    const payload = {
+      first_name: values.first_name!,
+      last_name: values.last_name!,
+      email: values.email!,
+      phone: values.phone!,
+      address: values.address!,
+    };
     try {
       if (editing) {
-        const updated = await api.update(editing.id, values);
+        const updated = await api.update(editing.id, payload);
         setContacts(prev => prev.map(c => c.id === editing.id ? updated : c));
         toast.success("Contact updated");
       } else {
-        const created = await api.create(values);
+        const created = await api.create(payload);
         setContacts(prev => [created, ...prev]);
         toast.success("Contact created");
       }
