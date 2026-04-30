@@ -11,17 +11,37 @@ const palette = [
 
 function colorFor(seed: string) {
   let h = 0;
-  for (let i = 0; i < seed.length; i++) h = (h * 31 + seed.charCodeAt(i)) >>> 0;
+  for (let i = 0; i < seed.length; i++) {
+    h = (h * 31 + seed.charCodeAt(i)) >>> 0;
+  }
   return palette[h % palette.length];
 }
 
-export function ContactAvatar({ contact, size = 44 }: { contact: Contact; size?: number }) {
-  const initials = `${contact.first_name[0] ?? ""}${contact.last_name[0] ?? ""}`.toUpperCase();
-  const grad = colorFor(contact.email || contact.id);
+export function ContactAvatar({
+  contact,
+  size = 44,
+}: {
+  contact: Contact;
+  size?: number;
+}) {
+  // ✅ SAFE access (prevents crash)
+  const first = contact.first_name?.[0] || "";
+  const last = contact.last_name?.[0] || "";
+
+  const initials = `${first}${last}`.toUpperCase();
+
+  // fallback to avoid undefined
+  const seed = contact.email || contact.id || "default";
+  const grad = colorFor(seed);
+
   return (
     <div
       className={`flex shrink-0 items-center justify-center rounded-full bg-gradient-to-br ${grad} font-semibold text-white shadow-md`}
-      style={{ width: size, height: size, fontSize: size * 0.38 }}
+      style={{
+        width: size,
+        height: size,
+        fontSize: size * 0.38,
+      }}
       aria-hidden
     >
       {initials || "?"}
